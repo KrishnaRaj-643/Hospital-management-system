@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hospital Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #007bff;
+        }
+        .navbar-brand {
+            color: #fff !important;
+        }
+        .hero-section {
+            background: url('https://via.placeholder.com/1920x400') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero-section h1 {
+            font-size: 2.5rem;
+        }
+        .card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card-icon {
+            font-size: 50px;
+            color: #007bff;
+        }
+        footer {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="">Admin Dashboard</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1>Welcome to the Hospital Management System</h1>
+    <p>Manage hospital operations efficiently and seamlessly.</p>
+</div>
+
+<!-- Dashboard Options -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Quick Actions</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-user-doctor card-icon"></i>
+                    <h5 class="card-title mt-3">Manage Doctors</h5>
+                    <p class="card-text">Add, edit, and update doctor details.</p>
+                    <a href="/doctors" class="btn btn-primary">View Doctors</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-user-injured card-icon"></i>
+                    <h5 class="card-title mt-3">Manage Patients</h5>
+                    <p class="card-text">Track patient details and history.</p>
+                    <a href="/patients" class="btn btn-primary">View Patients</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-calendar-check card-icon"></i>
+                    <h5 class="card-title mt-3">Manage Appointments</h5>
+                    <p class="card-text">Organize and schedule appointments.</p>
+                    <a href="/appointments" class="btn btn-primary">View Appointments</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional Section: Reports -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Reports and Analytics</h2>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-chart-line card-icon"></i>
+                    <h5 class="card-title mt-3">View Reports</h5>
+                    <p class="card-text">Analyze hospital performance through detailed reports.</p>
+                    <a href="/reports" class="btn btn-primary">View Reports</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-database card-icon"></i>
+                    <h5 class="card-title mt-3">Manage Data</h5>
+                    <p class="card-text">Ensure accurate and up-to-date hospital data.</p>
+                    <a href="/data" class="btn btn-primary">Manage Data</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Hospital Management System. All rights reserved.</p>
+        <a href="/logout" class="btn btn-light">Logout</a>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

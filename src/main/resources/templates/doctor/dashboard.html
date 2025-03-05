@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ doctor.name }}</h1>
+    <h2>Appointments</h2>
+    <ul>
+        <li th:each="appointment : ${appointments}">
+            <p th:text="'Appointment with: ' + ${appointment.patient.name}"></p>
+            <p th:text="'Time: ' + ${appointment.time}"></p>
+        </li>
+    </ul>
+
+    <h2>Patients</h2>
+    <ul>
+        <li th:each="patient : ${patients}">
+            <p th:text="${patient.name}"></p>
+            <p th:text="${patient.contactInfo}"></p>
+        </li>
+    </ul>
+</body>
+</html>

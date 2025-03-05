@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Appointment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #42a5f5, #66bb6a);
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .appointment-form-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .form-label {
+            font-weight: bold;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+        }
+
+        .form-control:focus, .form-select:focus {
+            outline: 2px solid #42a5f5;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #42a5f5;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #1e88e5;
+            transform: translateY(-2px);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="appointment-form-container">
+        <h2>Create Appointment</h2>
+
+        <form th:action="@{/appointments/save}" th:object="${appointment}" method="post" class="form-horizontal">
+            <div class="form-group">
+                <label for="appointmentDate" class="form-label">Appointment Date</label>
+                <input type="datetime-local" id="appointmentDate" th:field="*{appointmentDate}" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" th:field="*{status}" class="form-select" required>
+                    <option value="Appointment Booked"> Appointment Booked</option>
+                    <option value="Appointment Canceled"> Appointment Canceled</option>
+                    <option value="Appointment Completed"> appointment Completed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="doctor" class="form-label">Doctor</label>
+                <select id="doctor" th:field="*{doctor.id}" class="form-select" required>
+                    <option th:each="doctor : ${doctors}" th:value="${doctor.id}" th:text="${doctor.name}"></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="patient" class="form-label">Patient</label>
+                <select id="patient" th:field="*{patient.id}" class="form-select" required>
+                    <option th:each="patient : ${patients}" th:value="${patient.id}" th:text="${patient.name}"></option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="specialty" class="form-label">Specialty</label>
+                <div class="input-group">
+                    <input type="text" id="specialty" th:field="*{specialty}" class="form-control" placeholder="Select specialty" readonly>
+                    <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#specialtyModal">Select</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Appointment</button>
+        </form>
+    </div>
+
+    <!-- Specialty Modal -->
+    <div class="modal fade" id="specialtyModal" tabindex="-1" aria-labelledby="specialtyModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="specialtyModalLabel">Select Specialty</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Cardiology')">Cardiology</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Pediatrics')">Pediatrics</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Neurology')">Neurology</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Dermatology')">Dermatology</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Orthopedics')">Orthopedics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectSpecialty(specialty) {
+            document.getElementById('specialty').value = specialty;
+            const modal = bootstrap.Modal.getInstance(document.getElementById('specialtyModal'));
+            modal.hide();
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

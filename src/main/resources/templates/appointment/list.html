@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointments List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #007bff;
+        }
+        .navbar-brand, .navbar-nav .nav-link {
+            color: white !important;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+        .btn {
+            border-radius: 50px;
+        }
+        footer {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+	<nav class="navbar navbar-expand-lg navbar-dark">
+	    <div class="container">
+	        <a class="navbar-brand" href="#">Hospital Management</a>
+	        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+	            <span class="navbar-toggler-icon"></span>
+	        </button>
+	        <div class="collapse navbar-collapse" id="navbarNav">
+	            <ul class="navbar-nav ms-auto">
+	                <li class="nav-item">
+	                    <a class="nav-link" href="/doctors">Manage Doctors</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a class="nav-link" href="/patients">Manage Patients</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a class="nav-link" href="/appointments">Manage Appointments</a>
+	                </li>
+	            </ul>
+	        </div>
+	    </div>
+	</nav>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Appointments List</h2>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a href="/appointments/add" class="btn btn-primary">
+            <i class="fa-solid fa-calendar-plus"></i> Add Appointment
+        </a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+				<thead class="table-primary">
+				    <tr>
+				        <th>Appointment Date</th>
+				        <th>Status</th>
+				        <th>Doctor</th>
+				        <th>Patient</th>
+				        <th>Specialty</th>
+				    </tr>
+				</thead>
+				<tbody>
+				    <tr th:each="appointment : ${appointments}">
+				        <td th:text="${appointment.appointmentDate}"></td>
+				        <td th:text="${appointment.status}"></td>
+				        <td th:text="${appointment.doctor != null ? appointment.doctor.name : 'N/A'}"></td>
+				        <td th:text="${appointment.patient != null ? appointment.patient.name : 'N/A'}"></td>
+				        <td th:text="${appointment.specialty != null ? appointment.specialty : 'N/A'}"></td>
+				    </tr>
+				</tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Hospital Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

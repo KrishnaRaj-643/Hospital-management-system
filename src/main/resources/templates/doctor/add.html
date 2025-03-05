@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Doctor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #4caf50, #007bff);
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .form-control, .form-check-input {
+            border-radius: 5px;
+        }
+        .btn {
+            border-radius: 5px;
+        }
+        button[type="button"] {
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Add Doctor</h1>
+        <form th:action="@{/doctors/add}" th:object="${doctor}" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name:</label>
+                <input type="text" th:field="*{name}" id="name" name="name" class="form-control" required/>
+            </div>
+            <div class="mb-3">
+                <label for="specialty" class="form-label">Specialty:</label>
+                <div class="input-group">
+                    <input type="text" th:field="*{specialty}" id="specialty" name="specialty" class="form-control" placeholder="Select a specialty" readonly required/>
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#specialtyModal">Select</button>
+                </div>
+            </div>
+            <div class="form-check mb-4">
+                <input type="checkbox" th:field="*{available}" id="available" name="available" class="form-check-input"/>
+                <label for="available" class="form-check-label">Available</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Doctor</button>
+        </form>
+    </div>
+
+    <!-- Specialty Modal -->
+    <div class="modal fade" id="specialtyModal" tabindex="-1" aria-labelledby="specialtyModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="specialtyModalLabel">Select Specialty</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group">
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Cardiologist')">Cardiologist</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Neurologist')">Neurologist</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Orthopedic')">Orthopedic</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Pediatrician')">Pediatrician</li>
+                        <li class="list-group-item list-group-item-action" onclick="selectSpecialty('Dermatologist')">Dermatologist</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectSpecialty(specialty) {
+            document.getElementById('specialty').value = specialty;
+            const modal = bootstrap.Modal.getInstance(document.getElementById('specialtyModal'));
+            modal.hide();
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
