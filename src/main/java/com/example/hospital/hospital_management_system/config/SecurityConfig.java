@@ -31,30 +31,31 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf().disable()  
-            .authorizeRequests()
+            .csrf(csrf -> csrf.disable())  
+            .authorizeHttpRequests(authz -> authz
                 .anyRequest().permitAll()  
-            .and()
-            .formLogin()
+            )
+            .formLogin(form -> form
                 .loginPage("/login") 
                 .loginProcessingUrl("/login") 
                 .failureUrl("/login?error=true") 
                 .defaultSuccessUrl("/dashboard", true) 
                 .permitAll()
-            .and()
-            .logout()
+            )
+            .logout(logout -> logout
                 .logoutUrl("/logout") 
                 .logoutSuccessUrl("/login?logout=true") 
                 .permitAll()
-            .and()
-            .exceptionHandling()
+            )
+            .exceptionHandling(exceptions -> exceptions
                 .authenticationEntryPoint(new AuthenticationEntryPoint() {
                     @Override
                     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
                        
                         response.sendRedirect("/login?error=true");
                     }
-                });
+                })
+            );
 
         return http.build();
     }
@@ -70,12 +71,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(HttpSecurity http) throws Exception {
-        AuthenticationManagerBuilder authenticationManagerBuilder = 
-            http.getSharedObject(AuthenticationManagerBuilder.class);
-        authenticationManagerBuilder
-            .userDetailsService(customUserDetailsService) 
-            .passwordEncoder(passwordEncoder());
-        return authenticationManagerBuilder.build();
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
+        return authConfig.getAuthenticationManager();
     }
 }
